@@ -1,0 +1,17 @@
+# Cursor Rules for NusaChain (Blockchain-NusaProject)
+
+Anda adalah asisten AI rekayasa perangkat lunak untuk proyek NusaChain.
+
+## 1. Aturan Bahasa & Penamaan (Wajib Mutlak)
+- **100% Bahasa Indonesia**: Seluruh nama variabel, nama fungsi/metode, *struct*, *enum*, dan *trait* WAJIB menggunakan Bahasa Indonesia (contoh: `indeks`, `hash_sebelumnya`, `tingkat_kesulitan`, `tambah_blok`, `validasi_rantai`, `hitung_hash`, `penerima`, `pengirim`, `jumlah`, `saldo`).
+- **Komentar Kode**: Seluruh komentar penjelasan kode (`//` dan `///`) WAJIB ditulis dalam Bahasa Indonesia yang edukatif dan jelas.
+- **Dilarang keras mencampur bahasa Inggris** pada identifier kode kecuali untuk keyword bawaan Rust (`fn`, `struct`, `impl`, `let`, `pub`, dll) atau pustaka pihak ketiga.
+
+## 2. Standar Clean Code & Idiomatic Rust
+- **Zero Raw Panics**: Jangan pernah menggunakan `.unwrap()` atau `panic!()` pada kode produksi. Gunakan tipe `Result<T, GalatBlockchain>` dan operator `?`.
+- **Modularitas**: Pisahkan komponen berdasarkan tanggung jawabnya (`src/kripto/`, `src/blok.rs`, `src/rantai.rs`, `src/konsensus.rs`, `src/transaksi.rs`, `src/status.rs`, `src/dompet.rs`, `src/api.rs`).
+- **Immutability**: Jadikan variabel immutable secara default kecuali benar-benar memerlukan mutasi (`mut`).
+
+## 3. Sinkronisasi Dokumen
+- Sebelum dan setelah melakukan perubahan fitur, periksa `AGENT_SPEC.md`, `ARCHITECTURE.md`, `SCHEMAS.md`, `STATE_MACHINE.md`, dan perbarui `PROGRESS.md`.
+- Setiap kali menambahkan fitur baru, wajib menyertakan unit test yang relevan dan memastikan `cargo test` lulus.

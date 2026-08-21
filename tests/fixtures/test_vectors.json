@@ -1,0 +1,54 @@
+{
+  "deskripsi": "Vektor Uji Deterministik untuk Verifikasi Integritas Kriptografi NusaChain",
+  "blok_genesis": {
+    "indeks": 0,
+    "waktu_dibuat": 1700000000,
+    "hash_sebelumnya": "0000000000000000000000000000000000000000000000000000000000000000",
+    "akar_transaksi": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tingkat_kesulitan": 2,
+    "nonce": 45,
+    "string_kanonikal": "0:1700000000:0000000000000000000000000000000000000000000000000000000000000000:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855:2:45"
+  },
+  "akun_uji": {
+    "alice": {
+      "kunci_privat_hex": "4c61746968616e4e757361436861696e416c6963655365637265744b65793031",
+      "alamat_hex": "a4094e0b91cf58ef38030f8a65bc81f6dc569b24c9598aa0bdc4fb5a23adb8a9"
+    },
+    "bob": {
+      "kunci_privat_hex": "4c61746968616e4e757361436861696e426f625365637265744b657930303032",
+      "alamat_hex": "fa474175b5fb12b404aec06744570c72512813b46172274d1431b6e4c9d3577b"
+    }
+  },
+  "kasus_uji_transaksi": [
+    {
+      "nama": "Transaksi Valid Alice ke Bob",
+      "pengirim": "a4094e0b91cf58ef38030f8a65bc81f6dc569b24c9598aa0bdc4fb5a23adb8a9",
+      "penerima": "fa474175b5fb12b404aec06744570c72512813b46172274d1431b6e4c9d3577b",
+      "jumlah": 50,
+      "biaya_transaksi": 1,
+      "nonce": 1,
+      "data_kanonikal": "a4094e0b91cf58ef38030f8a65bc81f6dc569b24c9598aa0bdc4fb5a23adb8a9:fa474175b5fb12b404aec06744570c72512813b46172274d1431b6e4c9d3577b:50:1:1",
+      "harus_valid": true
+    },
+    {
+      "nama": "Transaksi Tidak Valid - Saldo Melebihi Batas",
+      "pengirim": "a4094e0b91cf58ef38030f8a65bc81f6dc569b24c9598aa0bdc4fb5a23adb8a9",
+      "penerima": "79b47e4eb1964177d6ba566115998a44b1cffc9c9b5c3dfb86e09ff7b25e791e",
+      "jumlah": 999999999,
+      "biaya_transaksi": 1,
+      "nonce": 1,
+      "harus_valid": false,
+      "alasan_gagal": "SaldoTidakCukup"
+    },
+    {
+      "nama": "Transaksi Tidak Valid - Nonce Tidak Sesuai (Replay Attack)",
+      "pengirim": "a4094e0b91cf58ef38030f8a65bc81f6dc569b24c9598aa0bdc4fb5a23adb8a9",
+      "penerima": "79b47e4eb1964177d6ba566115998a44b1cffc9c9b5c3dfb86e09ff7b25e791e",
+      "jumlah": 10,
+      "biaya_transaksi": 1,
+      "nonce": 0,
+      "harus_valid": false,
+      "alasan_gagal": "NonceTidakSesuai"
+    }
+  ]
+}
