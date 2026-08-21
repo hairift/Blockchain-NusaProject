@@ -32,13 +32,44 @@ async fn main() {
     // Bangun Router API dan Static Web Explorer
     let app = bangun_router(status_bersama);
 
-    let alamat_server: SocketAddr = "127.0.0.1:3000".parse().expect("Format alamat socket tidak valid");
+    // Ambil port dari argumen CLI (misal: cargo run -- 3001) atau variabel PORT, default 3000
+    let port_awal: u16 = std::env::args()
+        .nth(1)
+        .and_then(|p| p.parse().ok())
+        .or_else(|| std::env::var("PORT").ok().and_then(|p| p.parse().ok()))
+        .unwrap_or(3000);
+
+    // Logika pemilihan port pintar (otomatis mencoba port berikutnya jika port 3000 sedang aktif)
+    let mut port_terpilih = port_awal;
+    let (listener, alamat_server) = loop {
+        let alamat_coba: SocketAddr = format!("127.0.0.1:{}", port_terpilih)
+            .parse()
+            .expect("Format alamat socket tidak valid");
+
+        match tokio::net::TcpListener::bind(alamat_coba).await {
+            Ok(l) => break (l, alamat_coba),
+            Err(e) if e.kind() == std::io::ErrorKind::AddrInUse => {
+                if port_terpilih >= port_awal + 10 {
+                    eprintln!("\n❌ Galat: Port {} s/d {} sedang digunakan oleh proses lain.", port_awal, port_terpilih);
+                    eprintln!("💡 Tips: Hentikan instance node yang berjalan dengan menekan CTRL+C pada terminal yang aktif, atau jalankan dengan port baru: cargo run -- 3005\n");
+                    return;
+                }
+                port_terpilih += 1;
+            }
+            Err(e) => {
+                eprintln!("\n❌ Gagal mengikat port TCP: {}\n", e);
+                return;
+            }
+        }
+    };
+
     println!("\n🌐 Node REST API & Web Explorer Aktif di: http://{}", alamat_server);
     println!("   - Web Block Explorer: http://{}/", alamat_server);
     println!("   - API Rantai: http://{}/api/rantai", alamat_server);
     println!("   - API Status Mempool: http://{}/api/mempool", alamat_server);
     println!("\nTekan CTRL+C untuk mematikan node.\n");
 
-    let listener = tokio::net::TcpListener::bind(alamat_server).await.expect("Gagal mengikat port TCP");
-    axum::serve(listener, app).await.expect("Galat pada server HTTP");
+    if let Err(e) = axum::serve(listener, app).await {
+        eprintln!("Galat pada server HTTP: {}", e);
+    }
 }
