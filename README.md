@@ -25,6 +25,12 @@
 
 ---
 
+## Web Explorer Dashboard
+
+![NusaChain Web Explorer](docs/WebApp.png)
+
+---
+
 ## Architecture
 
 ```mermaid

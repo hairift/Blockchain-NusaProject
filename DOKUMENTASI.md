@@ -107,6 +107,10 @@ Status buku besar mencatat saldo dan nonce dari setiap akun:
 
 ## 7. REST API Node & Web Visualizer
 
+Node dilengkapi dengan Web Explorer interaktif modern yang dapat diakses langsung melalui browser di `http://127.0.0.1:3000`:
+
+![Antarmuka NusaChain Web Explorer](docs/WebApp.png)
+
 Node menyediakan antarmuka REST API:
 - `GET /api/rantai` : Mengambil daftar seluruh blok.
 - `GET /api/saldo/:alamat` : Memeriksa saldo dan nonce akun.
