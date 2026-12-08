@@ -6,7 +6,7 @@ antara "demo yang meyakinkan" dan "jaringan yang benar-benar berjalan".
 
 ---
 
-## Status Saat Ini — v0.2.0
+## Status Saat Ini — v0.2.1
 
 | Area | Status |
 | --- | --- |

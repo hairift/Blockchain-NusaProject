@@ -6,6 +6,36 @@ dan proyek ini memakai [Semantic Versioning](https://semver.org/lang/id/).
 
 ---
 
+## [0.2.1] — 2026-12-08
+
+Rilis tambalan ini hanya menyentuh aset merek dan cara penampilannya. Tidak ada
+perubahan pada protokol, penyimpanan, maupun API.
+
+### Diperbaiki
+
+- **Logo tampil buram di halaman Tentang.** Penyebabnya ukuran tampil yang
+  terlalu kecil: berkas 1219 px diperkecil menjadi 300 px di dalam panel selebar
+  800 px, sehingga seluruh detail tenggelam. Logo kini dirender 520 px dari
+  berkas 1040 px (tepat 2x), panel mengikuti lebar logo, dan posisinya tetap di
+  tengah.
+- **Kotak samar di belakang logo.** Latar berkas logo bukan hitam murni,
+  sehingga muncul persegi yang lebih terang di atas panel `#000`. Panggung kini
+  memakai gradien gelap dan gambar dilebur dengan `mix-blend-mode: screen`.
+- **Ikon sidebar tidak terbaca pada 26 px.** Ikon dibuat ulang dari monogram
+  pada resolusi asli, dilatarbelakangi transparan, dan ditampilkan 32 px.
+- **Aset merek dibangun ulang dari berkas sumber 1536x1024.** Kanal alpha pada
+  berkas sumber ternyata rusak (nilai melompat antara 0 dan 250, disertai bercak
+  gelap di sudut), jadi gambar dikomposit ke hitam lebih dulu lalu dipotong dari
+  hasil komposit.
+- **Seluruh tangkapan layar diambil ulang** dengan aset yang sudah benar.
+
+### Diubah
+
+- Logo pada README diperbesar dari 440 px menjadi 620 px.
+- Versi crate dinaikkan dari `0.2.0` menjadi `0.2.1`.
+
+---
+
 ## [0.2.0] — 2026-12-08
 
 Rilis ini menulis ulang mesin dari satu crate menjadi workspace lima crate,

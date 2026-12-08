@@ -96,7 +96,7 @@ Indeks API: daftar endpoint yang tersedia beserta versi.
   "sukses": true,
   "data": {
     "status": "sehat",
-    "versi": "0.2.0",
+    "versi": "0.2.1",
     "jaringan": "localnet",
     "tinggi": 42,
     "uptime_detik": 613,

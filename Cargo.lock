@@ -1268,7 +1268,7 @@ dependencies = [
 
 [[package]]
 name = "nusachain"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "axum",
  "nusachain-api",
@@ -1284,7 +1284,7 @@ dependencies = [
 
 [[package]]
 name = "nusachain-api"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "axum",
  "nusachain-core",
@@ -1299,7 +1299,7 @@ dependencies = [
 
 [[package]]
 name = "nusachain-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "ed25519-dalek",
  "hex",
@@ -1311,7 +1311,7 @@ dependencies = [
 
 [[package]]
 name = "nusachain-node"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "nusachain-core",
  "nusachain-storage",
@@ -1325,7 +1325,7 @@ dependencies = [
 
 [[package]]
 name = "nusachain-storage"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "nusachain-core",
  "redb",
@@ -1337,7 +1337,7 @@ dependencies = [
 
 [[package]]
 name = "nusachain-web"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "console_error_panic_hook",
  "ed25519-dalek",

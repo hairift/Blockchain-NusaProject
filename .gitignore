@@ -29,5 +29,8 @@ Thumbs.db
 # Perkakas bantu pengambilan tangkapan layar (tidak ikut dirilis)
 /.alat/
 
+# Data kerja asisten (catatan sesi, bukan bagian dari kode)
+/.workbuddy-ai/
+
 # Log
 *.log

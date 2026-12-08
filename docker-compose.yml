@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: nusachain:0.2.0
+    image: nusachain:0.2.1
     container_name: nusachain
     ports:
       - "3000:3000"

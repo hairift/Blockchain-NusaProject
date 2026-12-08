@@ -101,8 +101,8 @@ pub fn HalamanTentang() -> impl IntoView {
             <img
                 src="/logo-nusachain.png"
                 alt="NusaChain — Ekosistem Blockchain Indonesia"
-                width="330"
-                height="211"
+                width="520"
+                height="332"
             />
         </div>
 

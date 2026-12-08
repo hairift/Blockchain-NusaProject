@@ -204,8 +204,8 @@ pub fn TataLetak() -> impl IntoView {
                             class="merek-ikon"
                             src="/ikon-nusachain.png"
                             alt="NusaChain"
-                            width="26"
-                            height="26"
+                            width="32"
+                            height="32"
                         />
                         <span class="merek-teks">"Nusa"<b>"Chain"</b></span>
                     </Tautan>

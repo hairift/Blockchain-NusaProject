@@ -95,8 +95,8 @@ wasm, satu tahap membangun biner Rust, dan tahap akhir hanya memuat biner serta
 aset.
 
 ```bash
-docker build -t nusachain:0.2.0 .
-docker run --rm -p 3000:3000 -v nusachain-data:/app/data nusachain:0.2.0
+docker build -t nusachain:0.2.1 .
+docker run --rm -p 3000:3000 -v nusachain-data:/app/data nusachain:0.2.1
 ```
 
 Dengan Docker Compose:

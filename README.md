@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/branding/logo-nusachain.png" alt="NusaChain — Ekosistem Blockchain Indonesia" width="440" />
+<img src="docs/branding/logo-nusachain.png" alt="NusaChain — Ekosistem Blockchain Indonesia" width="620" />
 
 <br />
 
@@ -11,7 +11,7 @@
 [![Rust](https://img.shields.io/badge/Rust-1.82%2B-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Leptos](https://img.shields.io/badge/Leptos-0.8-0ea5a4)](https://leptos.dev/)
 [![License](https://img.shields.io/badge/Lisensi-MIT-10b981)](LICENSE)
-[![Versi](https://img.shields.io/badge/versi-0.2.0-1f2937)](CHANGELOG.md)
+[![Versi](https://img.shields.io/badge/versi-0.2.1-1f2937)](CHANGELOG.md)
 [![Status](https://img.shields.io/badge/status-testnet%20lokal-f59e0b)](#batasan-yang-jujur)
 
 </div>

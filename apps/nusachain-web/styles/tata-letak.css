@@ -60,10 +60,11 @@
 }
 
 .merek-ikon {
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
-    box-shadow: 0 0 0 1px var(--garis-kuat);
+    width: 32px;
+    height: 32px;
+    /* Ikon sudah berlatar transparan; cukup dipertajam sedikit agar
+       monogram tetap tegas di ukuran kecil. */
+    filter: drop-shadow(0 0 6px rgba(20, 184, 166, 0.28));
 }
 
 .merek-teks {
