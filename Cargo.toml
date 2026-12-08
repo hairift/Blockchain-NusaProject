@@ -1,35 +1,97 @@
-[package]
-name = "nusa_chain"
-version = "0.1.0"
+[workspace]
+resolver = "2"
+members = [
+    ".",
+    "crates/nusachain-core",
+    "crates/nusachain-storage",
+    "crates/nusachain-node",
+    "crates/nusachain-api",
+    "apps/nusachain-web",
+]
+# Aplikasi web (wasm) tidak ikut dibangun pada target host agar
+# `cargo build` dan `cargo test` di root tetap cepat dan deterministik.
+default-members = [
+    ".",
+    "crates/nusachain-core",
+    "crates/nusachain-storage",
+    "crates/nusachain-node",
+    "crates/nusachain-api",
+]
+
+# Profil rilis dipakai bersama oleh node maupun aplikasi web.
+# LTO tipis dan satu unit kode menjaga ukuran biner wasm tetap wajar
+# tanpa mengorbankan kecepatan hashing pada node.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[workspace.package]
+version = "0.2.0"
 edition = "2021"
+rust-version = "1.82"
+license = "MIT"
 authors = ["NusaChain Engineering Team"]
-description = "Blockchain edukatif dan deterministik berkinerja tinggi yang dibangun dengan Rust"
+repository = "https://github.com/hairift/Blockchain-NusaProject"
+
+[workspace.dependencies]
+# Crate internal NusaChain
+nusachain-core = { path = "crates/nusachain-core" }
+nusachain-storage = { path = "crates/nusachain-storage" }
+nusachain-node = { path = "crates/nusachain-node" }
+nusachain-api = { path = "crates/nusachain-api" }
+
+# Serialisasi
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Kriptografi
+sha2 = "0.10"
+ed25519-dalek = { version = "2.1", features = ["rand_core", "serde"] }
+rand = "0.8"
+hex = "0.4"
+
+# Galat terstruktur
+thiserror = "1.0"
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Runtime asinkron & web server
+tokio = { version = "1.43", features = ["full"] }
+axum = { version = "0.7", features = ["ws"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "fs", "limit", "timeout"] }
+
+# Penyimpanan tertanam (embedded) yang ACID
+redb = "2.1"
+
+# Utilitas pengujian
+tempfile = "3.16"
+
+[package]
+name = "nusachain"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Node NusaChain: ekosistem blockchain edukatif berbasis Rust dengan explorer web premium"
+
+[[bin]]
+name = "nusachain"
+path = "src/main.rs"
 
 [dependencies]
-# Kriptografi Hash SHA-256
-sha2 = "0.10.8"
+nusachain-core.workspace = true
+nusachain-storage.workspace = true
+nusachain-node.workspace = true
+nusachain-api.workspace = true
 
-# Kriptografi Asimetris & Tanda Tangan Digital (Ed25519)
-ed25519-dalek = { version = "2.1.1", features = ["rand_core", "serde"] }
-rand = "0.8.5"
-
-# Serialisasi Data
-serde = { version = "1.0.217", features = ["derive"] }
-serde_json = "1.0.138"
-hex = { version = "0.4.3", features = ["serde"] }
-
-# Manajemen Waktu
-chrono = { version = "0.4.39", features = ["serde"] }
-
-# Penanganan Galat Terstruktur
-thiserror = "1.0.69"
-
-# Server Jaringan Asinkron & REST API
-tokio = { version = "1.43.0", features = ["full"] }
-axum = "0.7.9"
-tower-http = { version = "0.5.2", features = ["cors", "trace", "fs"] }
-tracing = "0.1.41"
-tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
-
-[dev-dependencies]
-tempfile = "3.16.0"
+tokio.workspace = true
+axum.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+serde.workspace = true
+serde_json.workspace = true

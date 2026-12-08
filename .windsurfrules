@@ -1,7 +1,0 @@
-# Windsurf Rules for NusaChain
-
-## Aturan Utama
-1. **Bahasa Kode**: 100% Bahasa Indonesia untuk identifier dan komentar.
-2. **Kualitas Kode**: Mengikuti prinsip Clean Code, Idiomatic Rust, dan Zero Panics.
-3. **Dokumentasi Terpisah**: Bahasa Indonesia di DOKUMENTASI.md, Bahasa Inggris di README.md.
-4. **Verifikasi**: Jalankan `cargo test` sebelum menyelesaikan tugas.

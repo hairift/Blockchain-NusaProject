@@ -1,0 +1,22 @@
+[package]
+name = "nusachain-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "REST API dan WebSocket realtime NusaChain berbasis Axum"
+
+[dependencies]
+nusachain-core.workspace = true
+nusachain-node.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+axum.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

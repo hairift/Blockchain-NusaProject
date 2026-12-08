@@ -1,0 +1,17 @@
+[package]
+name = "nusachain-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Inti domain NusaChain: blok, transaksi, konsensus Proof-of-Work, buku besar, dan kriptografi"
+
+[dependencies]
+serde.workspace = true
+sha2.workspace = true
+ed25519-dalek.workspace = true
+rand.workspace = true
+hex.workspace = true
+thiserror.workspace = true
