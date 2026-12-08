@@ -1,0 +1,26 @@
+services:
+  nusachain:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nusachain:0.2.0
+    container_name: nusachain
+    ports:
+      - "3000:3000"
+    environment:
+      NUSACHAIN_JARINGAN: localnet
+      NUSACHAIN_AUTO_MINING: "true"
+      NUSACHAIN_FAUCET: "true"
+      RUST_LOG: nusachain=info
+    volumes:
+      - nusachain-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "nusachain", "--bantuan"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  nusachain-data:

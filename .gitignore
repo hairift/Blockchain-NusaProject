@@ -1,1 +1,33 @@
-/target
+# Artefak build Rust
+/target/
+**/target/
+
+# Basis data node & kunci penambang lokal (JANGAN pernah di-commit)
+/data/
+*.redb
+*.redb.lock
+penambang-dev.key
+
+# Hasil build frontend
+/apps/nusachain-web/dist/
+/apps/nusachain-web/.trunk/
+
+# Berkas sementara Trunk
+.trunk/
+dist/
+
+# Lingkungan & editor
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Perkakas bantu pengambilan tangkapan layar (tidak ikut dirilis)
+/.alat/
+
+# Log
+*.log

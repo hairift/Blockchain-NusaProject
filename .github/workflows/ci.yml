@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  kualitas:
+    name: Format, Clippy, Pengujian
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Pasang rantai perkakas Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ". -> target"
+
+      - name: Periksa format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+
+      - name: Jalankan pengujian
+        run: cargo test --workspace --all-features
+
+  build-rilis:
+    name: Build Rilis
+    runs-on: ubuntu-latest
+    needs: kualitas
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Pasang rantai perkakas Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release
+
+      - name: Simpan biner
+        uses: actions/upload-artifact@v4
+        with:
+          name: nusachain-linux-x86_64
+          path: target/release/nusachain
+          if-no-files-found: error
+
+  build-web:
+    name: Build Web (WASM)
+    runs-on: ubuntu-latest
+    needs: kualitas
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Pasang rantai perkakas Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Pasang Trunk
+        uses: jetli/trunk-action@v0.5.0
+        with:
+          version: latest
+
+      - name: Build antarmuka
+        working-directory: apps/nusachain-web
+        run: trunk build --release
+
+      - name: Simpan hasil build web
+        uses: actions/upload-artifact@v4
+        with:
+          name: nusachain-web-dist
+          path: apps/nusachain-web/dist
+          if-no-files-found: error
