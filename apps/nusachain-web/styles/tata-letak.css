@@ -1,0 +1,516 @@
+/* ============================================================================
+   NusaChain — Tata Letak
+   Kerangka aplikasi: sidebar, bilah atas, area isi, dan perilaku responsif.
+   ========================================================================== */
+
+.aplikasi {
+    display: flex;
+    min-height: 100vh;
+    background: var(--latar);
+}
+
+/* ------------------------------------------------------------------ sisi -- */
+
+.sisi {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    width: var(--lebar-sisi);
+    background: var(--latar-panel);
+    border-right: 1px solid var(--garis);
+}
+
+.sisi-kepala {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--tinggi-atas);
+    padding: 0 14px;
+    border-bottom: 1px solid var(--garis);
+    overflow: hidden;
+}
+
+/* Motif geometri sangat halus, hanya sebagai penanda identitas. */
+.sisi-kepala::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--motif);
+    opacity: 0.5;
+    mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
+    pointer-events: none;
+}
+
+.merek {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 6px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transisi);
+}
+
+.merek:hover {
+    background: var(--permukaan-2);
+}
+
+.merek-ikon {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    box-shadow: 0 0 0 1px var(--garis-kuat);
+}
+
+.merek-teks {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--teks);
+}
+
+.merek-teks b {
+    font-weight: 700;
+    color: var(--aksen);
+}
+
+.sisi-jaringan {
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--garis);
+}
+
+.jaringan-kartu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--permukaan);
+    border: 1px solid var(--garis);
+    border-radius: var(--radius-md);
+}
+
+.jaringan-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.jaringan-nama {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--teks);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.jaringan-tinggi {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--teks-3);
+    white-space: nowrap;
+}
+
+.titik {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sukses);
+    box-shadow: 0 0 0 3px var(--sukses-lembut);
+    flex-shrink: 0;
+}
+
+.titik.hidup {
+    animation: denyut 2.4s ease-in-out infinite;
+}
+
+.titik.mati {
+    background: var(--teks-4);
+    box-shadow: 0 0 0 3px rgba(120, 140, 165, 0.12);
+}
+
+/* ------------------------------------------------------------- navigasi -- */
+
+.navigasi {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 10px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nav-judul {
+    padding: 14px 10px 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--teks-4);
+}
+
+.nav-judul:first-child {
+    padding-top: 2px;
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--teks-2);
+    transition: background var(--transisi), color var(--transisi);
+}
+
+.nav-item svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    opacity: 0.75;
+}
+
+.nav-item:hover {
+    background: var(--permukaan-2);
+    color: var(--teks);
+}
+
+.nav-item.aktif {
+    background: var(--aksen-lembut);
+    color: var(--aksen-terang);
+    font-weight: 600;
+}
+
+html[data-tema="terang"] .nav-item.aktif {
+    color: var(--aksen-gelap);
+}
+
+.nav-item.aktif svg {
+    opacity: 1;
+}
+
+.nav-item.aktif::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 15px;
+    transform: translateY(-50%);
+    background: var(--aksen);
+    border-radius: var(--radius-penuh);
+}
+
+.nav-lencana {
+    margin-left: auto;
+    padding: 1px 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--teks-3);
+    background: var(--permukaan-3);
+    border-radius: var(--radius-xs);
+}
+
+.nav-item.aktif .nav-lencana {
+    background: rgba(45, 212, 191, 0.16);
+    color: var(--aksen-terang);
+}
+
+/* ------------------------------------------------------------- sisi kaki -- */
+
+.sisi-kaki {
+    padding: 12px;
+    border-top: 1px solid var(--garis);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.status-node {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--teks-3);
+}
+
+.status-node strong {
+    font-weight: 600;
+    color: var(--teks-2);
+}
+
+.sisi-versi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--teks-4);
+    font-family: var(--font-mono);
+}
+
+/* ------------------------------------------------------------------ utama -- */
+
+.utama {
+    flex: 1;
+    min-width: 0;
+    margin-left: var(--lebar-sisi);
+    display: flex;
+    flex-direction: column;
+}
+
+.bilah-atas {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: var(--tinggi-atas);
+    padding: 0 24px;
+    background: color-mix(in srgb, var(--latar) 88%, transparent);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border-bottom: 1px solid var(--garis);
+}
+
+.remah {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    color: var(--teks-3);
+    min-width: 0;
+}
+
+.remah a {
+    color: var(--teks-3);
+    transition: color var(--transisi);
+    white-space: nowrap;
+}
+
+.remah a:hover {
+    color: var(--teks);
+}
+
+.remah .pemisah {
+    color: var(--teks-4);
+    font-size: 11px;
+}
+
+.remah .kini {
+    color: var(--teks);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pemicu-cari {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    padding: 6px 8px 6px 11px;
+    min-width: 240px;
+    background: var(--permukaan);
+    border: 1px solid var(--garis);
+    border-radius: var(--radius-sm);
+    color: var(--teks-3);
+    font-size: 12.5px;
+    transition: border-color var(--transisi), background var(--transisi);
+}
+
+.pemicu-cari:hover {
+    border-color: var(--garis-tegas);
+    background: var(--permukaan-2);
+}
+
+.pemicu-cari svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.pemicu-cari span {
+    flex: 1;
+    text-align: left;
+}
+
+.pemicu-cari kbd {
+    padding: 1px 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--teks-3);
+    background: var(--permukaan-3);
+    border: 1px solid var(--garis);
+    border-radius: 4px;
+}
+
+.aksi-atas {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tombol-ikon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    color: var(--teks-2);
+    border: 1px solid transparent;
+    transition: background var(--transisi), color var(--transisi), border-color var(--transisi);
+}
+
+.tombol-ikon:hover {
+    background: var(--permukaan-2);
+    border-color: var(--garis);
+    color: var(--teks);
+}
+
+.tombol-ikon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ------------------------------------------------------------------- isi -- */
+
+.isi {
+    flex: 1;
+    width: 100%;
+    max-width: var(--lebar-isi);
+    margin: 0 auto;
+    padding: 26px 24px 72px;
+}
+
+.kepala-halaman {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.kepala-halaman .judul {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.kepala-halaman h1 {
+    font-size: 23px;
+    letter-spacing: -0.028em;
+}
+
+.kepala-halaman .keterangan {
+    font-size: 13px;
+    color: var(--teks-3);
+    max-width: 68ch;
+}
+
+.kepala-aksi {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* -------------------------------------------------------------- responsif -- */
+
+.tirai {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(4, 8, 14, 0.6);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transisi);
+}
+
+.tirai.tampil {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 1080px) {
+    .sisi {
+        transform: translateX(-100%);
+        transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: var(--bayangan-3);
+    }
+
+    .sisi.terbuka {
+        transform: translateX(0);
+    }
+
+    .utama {
+        margin-left: 0;
+    }
+
+    .tombol-menu {
+        display: inline-flex !important;
+    }
+
+    .pemicu-cari {
+        min-width: 0;
+    }
+
+    .pemicu-cari span {
+        display: none;
+    }
+}
+
+@media (min-width: 1081px) {
+    .tombol-menu {
+        display: none !important;
+    }
+
+    .tirai {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .isi {
+        padding: 18px 14px 64px;
+    }
+
+    .bilah-atas {
+        padding: 0 14px;
+        gap: 10px;
+    }
+
+    .kepala-halaman {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .kepala-halaman h1 {
+        font-size: 20px;
+    }
+
+    .kepala-aksi {
+        flex-wrap: wrap;
+    }
+
+    .remah {
+        font-size: 12px;
+    }
+}

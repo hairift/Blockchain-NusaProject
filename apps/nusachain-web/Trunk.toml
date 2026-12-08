@@ -1,0 +1,15 @@
+[build]
+target = "index.html"
+dist = "dist"
+filehash = true
+minify = "on_release"
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 8080
+open = false
+
+# Selama pengembangan, permintaan API diteruskan ke node NusaChain.
+[[proxy]]
+backend = "http://127.0.0.1:3000/api/"
+rewrite = "/api/"

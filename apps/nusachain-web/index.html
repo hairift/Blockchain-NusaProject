@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id" data-tema="gelap">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>NusaChain — Penjelajah Blockchain</title>
+    <meta name="description" content="Penjelajah blockchain NusaChain: blok, transaksi, akun, dompet non-kustodial, dan dokumentasi API. Dibangun dengan Rust, Axum, dan Leptos.">
+    <meta name="theme-color" content="#070b14">
+    <meta name="color-scheme" content="dark light">
+
+    <!-- Binaryen (wasm-opt) diunduh otomatis oleh Trunk saat build pertama. -->
+    <link data-trunk rel="rust" data-wasm-opt="z" />
+    <link data-trunk rel="copy-dir" href="public" data-target-path="." />
+    <link data-trunk rel="css" href="styles/dasar.css" />
+    <link data-trunk rel="css" href="styles/tata-letak.css" />
+    <link data-trunk rel="css" href="styles/komponen.css" />
+    <link data-trunk rel="icon" href="public/favicon.png" data-target-path="." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        // Terapkan tema sebelum render agar tidak terjadi kedipan warna.
+        (function () {
+            try {
+                var tersimpan = localStorage.getItem('nusachain-tema');
+                var sistem = window.matchMedia('(prefers-color-scheme: light)').matches ? 'terang' : 'gelap';
+                document.documentElement.setAttribute('data-tema', tersimpan || sistem);
+            } catch (e) { /* abaikan */ }
+        })();
+    </script>
+</head>
+<body>
+    <div id="akar"></div>
+</body>
+</html>
