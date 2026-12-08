@@ -409,7 +409,10 @@ mod uji_status {
         let blok = Blok::buat_blok_baru(
             1,
             "0".repeat(64),
-            vec![Transaksi::buat_hadiah(1, &penambang, hadiah + 250), transaksi],
+            vec![
+                Transaksi::buat_hadiah(1, &penambang, hadiah + 250),
+                transaksi,
+            ],
             3,
             0,
             1_700_000_010,

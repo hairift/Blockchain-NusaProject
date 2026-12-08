@@ -729,8 +729,12 @@ mod uji_penyimpanan {
             .expect("simpan blok");
 
         // Dua kali berturut-turut: hasilnya harus tetap satu transaksi.
-        penyimpanan.bangun_ulang_indeks(&rantai).expect("bangun ulang");
-        penyimpanan.bangun_ulang_indeks(&rantai).expect("bangun ulang lagi");
+        penyimpanan
+            .bangun_ulang_indeks(&rantai)
+            .expect("bangun ulang");
+        penyimpanan
+            .bangun_ulang_indeks(&rantai)
+            .expect("bangun ulang lagi");
 
         assert_eq!(penyimpanan.jumlah_transaksi().expect("hitung"), 1);
         assert_eq!(penyimpanan.tinggi_tersimpan().expect("tinggi"), Some(1));
